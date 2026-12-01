@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using HealthGuardRwanda.Core.Data;
+using HealthGuardRwanda.Web.Core.Data;
 
 namespace HealthGuardRwanda.Web.Controllers;
 
@@ -13,3 +13,4 @@ public class DatabaseController : Controller
         return Content(can ? "Successfully connected to HealthGuard Rwanda database!" : "Database connection failed.");
     }
 }
+

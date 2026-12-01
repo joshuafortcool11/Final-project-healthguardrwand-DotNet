@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using HealthGuardRwanda.Core.Models;
+using HealthGuardRwanda.Web.Core.Models;
 
 namespace HealthGuardRwanda.Web.Models;
 
@@ -23,3 +23,4 @@ public class EnrollmentPageViewModel
     public List<Citizen> Citizens { get; set; } = new();
     public List<EnrollmentOfficer> Officers { get; set; } = new();
 }
+

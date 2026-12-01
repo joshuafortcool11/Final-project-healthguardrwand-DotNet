@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using HealthGuardRwanda.Core.Models;
-using HealthGuardRwanda.Core.Services;
+using HealthGuardRwanda.Web.Core.Models;
+using HealthGuardRwanda.Web.Core.Services;
 using HealthGuardRwanda.Web.Models;
 
 namespace HealthGuardRwanda.Web.Controllers;
@@ -44,3 +44,4 @@ public class CitizensController : Controller
         return RedirectToAction(nameof(Index));
     }
 }
+

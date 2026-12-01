@@ -1,10 +1,10 @@
 ﻿using System.Text.Json.Serialization;
-using HealthGuardRwanda.Core.Controllers;
-using HealthGuardRwanda.Core.Data;
-using HealthGuardRwanda.Core.Repositories;
-using HealthGuardRwanda.Core.Services;
+using HealthGuardRwanda.Web.Core.Controllers;
+using HealthGuardRwanda.Web.Core.Data;
+using HealthGuardRwanda.Web.Core.Repositories;
+using HealthGuardRwanda.Web.Core.Services;
 using Microsoft.EntityFrameworkCore;
-using CoreInsightsController = HealthGuardRwanda.Core.Controllers.InsightsController;
+using CoreInsightsController = HealthGuardRwanda.Web.Core.Controllers.InsightsController;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -66,3 +66,4 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}").WithStaticAssets();
 app.Run();
+

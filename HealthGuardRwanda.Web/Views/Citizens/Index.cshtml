@@ -1,0 +1,30 @@
+﻿@model HealthGuardRwanda.Web.Models.CitizenPageViewModel
+@{ ViewData["Title"] = "Citizens"; }
+<div class="container mt-3">
+<h2>Citizens</h2>
+@if (TempData["Message"] != null) { <div class="alert alert-success">@TempData["Message"]</div> }
+@if (TempData["Error"] != null) { <div class="alert alert-danger">@TempData["Error"]</div> }
+<div class="card mb-4"><div class="card-header @(Model.IsEditing ? "bg-warning" : "bg-primary") text-white">@(Model.IsEditing ? "Edit Citizen" : "Register Citizen")</div>
+<div class="card-body">
+<form asp-action="@(Model.IsEditing ? "Edit" : "Index")" method="post">@Html.AntiForgeryToken()
+<div asp-validation-summary="All" class="text-danger"></div>
+@if (Model.IsEditing) { <input type="hidden" asp-for="Citizen.Id" /> }
+<div class="row">
+<div class="col-md-4 mb-2"><label asp-for="Citizen.FirstName"></label><input asp-for="Citizen.FirstName" class="form-control" /></div>
+<div class="col-md-4 mb-2"><label asp-for="Citizen.LastName"></label><input asp-for="Citizen.LastName" class="form-control" /></div>
+<div class="col-md-4 mb-2"><label asp-for="Citizen.NationalId"></label><input asp-for="Citizen.NationalId" class="form-control" /></div>
+<div class="col-md-4 mb-2"><label asp-for="Citizen.Phone"></label><input asp-for="Citizen.Phone" class="form-control" /></div>
+<div class="col-md-4 mb-2"><label asp-for="Citizen.Village"></label><input asp-for="Citizen.Village" class="form-control" /></div>
+</div>
+<button class="btn @(Model.IsEditing ? "btn-warning" : "btn-primary")">@(Model.IsEditing ? "Update" : "Save")</button>
+@if (Model.IsEditing) { <a asp-action="Index" class="btn btn-secondary">Cancel</a> }
+</form></div></div>
+<table class="table table-striped table-bordered"><thead><tr><th>Name</th><th>National ID</th><th>Phone</th><th>Village</th><th></th></tr></thead><tbody>
+@foreach (var c in Model.Citizens) {
+<tr><td>@c.FirstName @c.LastName</td><td>@c.NationalId</td><td>@c.Phone</td><td>@c.Village</td><td>
+<a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-warning">Edit</a>
+<form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm(''Delete citizen?'');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-danger">Delete</button></form>
+</td></tr>}
+</tbody></table></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+

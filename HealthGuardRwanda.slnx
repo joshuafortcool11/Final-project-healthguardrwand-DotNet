@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="HealthGuardRwanda.Core/HealthGuardRwanda.Core.csproj" />
+  <Project Path="HealthGuardRwanda.Web/HealthGuardRwanda.Web.csproj" />
+</Solution>

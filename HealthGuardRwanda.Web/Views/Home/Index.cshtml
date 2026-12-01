@@ -1,12 +1,16 @@
-﻿@{ ViewData["Title"] = "Dashboard"; var summary = ViewBag.Summary; }
+﻿@{ 
+    ViewData["Title"] = "Dashboard"; 
+    var summary = ViewBag.Summary as IDictionary<string, long> ?? new Dictionary<string, long>();
+    long Val(string k) => summary.TryGetValue(k, out var v) ? v : 0;
+}
 <div class="container mt-3">
   <h2>HealthGuard Rwanda</h2>
   @if (TempData["Message"] != null) { <div class="alert alert-info">@TempData["Message"]</div> }
   <form asp-action="Seed" method="post" class="mb-3">@Html.AntiForgeryToken()<button class="btn btn-secondary">Load Seed Data</button></form>
   <div class="row g-3">
-    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Citizens</h6><h3>@(summary?.Citizens ?? 0)</h3></div></div></div>
-    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Enrollments</h6><h3>@(summary?.Enrollments ?? 0)</h3></div></div></div>
-    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Covered</h6><h3>@(summary?.Covered ?? 0)</h3></div></div></div>
-    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Open Pipeline</h6><h3>@(summary?.OpenPipeline ?? 0)</h3></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Citizens</h6><h3>@Val("citizens")</h3></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Enrollment Officers</h6><h3>@Val("enrollmentOfficers")</h3></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Applied</h6><h3>@Val("applied")</h3></div></div></div>
+    <div class="col-md-3"><div class="card"><div class="card-body"><h6>Verifications</h6><h3>@Val("verifications")</h3></div></div></div>
   </div>
 </div>
